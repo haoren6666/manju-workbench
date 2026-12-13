@@ -1,0 +1,49 @@
+# ===== 密钥与敏感配置（最高优先级，绝不上传）=====
+.env
+.env.*
+config.json
+*.key
+*.pem
+token.txt
+
+# ===== 允许上传的配置模板 =====
+!config.example.json
+
+# ===== 本地工具的连接配置（含本机路径/密钥）=====
+local_settings.json
+comfyui_config.json
+tela_config.json
+
+# ===== ComfyUI 模型与生成素材（体积大 + 版权风险）=====
+models/
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.gguf
+output/
+generated/
+
+# ===== 构建产物（exe 走 Releases，不进源码库）=====
+dist/
+build/
+*.spec
+*.exe
+
+# ===== Python 缓存与依赖目录 =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# ===== 编辑器与系统缓存 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# ===== 内部工作记忆（不上传）=====
+.workbuddy/

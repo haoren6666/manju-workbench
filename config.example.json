@@ -1,0 +1,28 @@
+{
+  "_说明": "这是配置模板，可上传 GitHub。复制一份改名为 config.json 填写真实值，config.json 已被 .gitignore 拦截，不会上传。",
+  "comfyui": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 1080,
+    "api_key": ""
+  },
+  "tela": {
+    "enabled": false,
+    "path_or_url": "",
+    "api_key": ""
+  },
+  "canvas": {
+    "enabled": false,
+    "path_or_url": "",
+    "api_key": ""
+  },
+  "agent": {
+    "enabled": false,
+    "path_or_url": "",
+    "api_key": ""
+  },
+  "workbench": {
+    "project_root": "",
+    "output_dir": ""
+  }
+}
