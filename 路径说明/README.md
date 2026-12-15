@@ -1,6 +1,6 @@
 # 漫剧工作台 · 路径说明
 
-> 更新：2026-12-14 ｜ 实测环境：本机 Windows  
+> 更新：2026-12-15 ｜ 实测环境：本机 Windows  
 > 一句话：**Tela 把素材吐在 `outputs/`，画布只认自己项目里的 `imports/`，中间必须复制一次。**
 
 ---
@@ -46,7 +46,8 @@ D:\画布输入\
 ├── 11-f065dc0d\
 ├── 12.13-86d9e588\
 ├── 四楼-68769607\
-├── 夜原星湖-83b1cb87\      ← 当前漫剧项目
+├── 夜原星湖-83b1cb87\      ← 作品《夜原星湖》
+├── 锣影-817f3a7e\          ← 作品《锣影》
 ├── 画皮-a4b89bbe\
 └── 这个游戏不对劲，我挖矿成神！-6afe6996\
 ```
@@ -57,11 +58,14 @@ D:\画布输入\
 | --------------- | ------------------------------ |
 | `<项目>\imports\` | **素材入库目录**——图片 / 视频 / 音频都复制到这里 |
 
-**当前项目**
+**作品 → 画布项目对应表（一部作品 = 一个独立项目）**
 
-```
-D:\画布输入\夜原星湖-83b1cb87\imports\
-```
+| 作品 | 画布项目目录 |
+|---|---|
+| 夜原星湖 | `D:\画布输入\夜原星湖-83b1cb87\imports\` |
+| 锣影 | `D:\画布输入\锣影-817f3a7e\imports\` |
+
+> ⚠️ **铁律：一部作品一个独立画布项目。** 新作品开做时先在画布 `project_create` 建同名项目，素材只进该作品的 `imports\`，**绝不能把新作品的素材放进其他作品的画布项目**（曾犯错：把《锣影》的周婆/沈清参考图误放进《夜原星湖》项目，已被纠正）。
 
 
 
@@ -107,6 +111,7 @@ C:\tela\...\outputs\  ──────────→  D:\画布输入\<项目
 | --------------- | --------------------------------------------------------------- | ---------------------------------------------------- |
 | YuE2 Studio（配乐） | `D:\AImusic\YuE2-Studio-3.6.0-portable-windows-x64\data\media\` | `.flac` + `-cover.jpg`，曲库信息走 `GET /v1/library/songs` |
 | 本工作台成片          | `C:\漫剧工作台\*.mp4`                                                | 各版本成片（原版/调色/转场/最终/Tela转场）                            |
+| 声墨 Shengmo（配音） | 数据 `D:\声墨\ShengMo\ShengMo\`（`drafts\p-xxx\audio\` 原始句 wav 44.1k、`voices\`、`models\`、`logs\`）；DB `C:\Users\Lenovo\AppData\Local\ShengMo\shengmo.db` | 分句导出：`export_project(dir=工作区\音色试听, per_sentence)` → 48k wav；AIGC 提示音设置 `aigcBeepOff` 只能界面改（已关） |
 
 ---
 
@@ -118,5 +123,7 @@ C:\tela\...\outputs\  ──────────→  D:\画布输入\<项目
 | Tela 生成         | MCP 调 `submit_image` / `submit_video` / `get_task_status` | 产物落 `C:\tela\...\outputs\`                             |
 | YuE2 Studio（配乐） | `http://127.0.0.1:8791/v1/...`                            | 生成 `POST /v1/music/jobs`，曲库 `GET /v1/library/songs`    |
 | 画布项目列表          | `D:\画布输入\` 下按目录名                                          | 格式 `名称-短ID`                                            |
+| 声墨 Shengmo（配音） | 本地 MCP（端口 11456） | 声音**统一用声墨**：design_voice → 试听确认 → **逐句设情绪 set_sentence(emotion=…)** → generate → export_project |
+
 
 > Tela 与 YuE2 是两个不同的服务，端口别混：**Tela = 17890（MCP），YuE2 = 8791（HTTP API）**。

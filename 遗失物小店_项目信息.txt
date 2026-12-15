@@ -1,0 +1,12 @@
+《遗失物小店》Flova 项目信息（2026-12-15）
+
+项目链接：https://flova.tv/project/?id=11079b6b275043b483f488f7c0cbff13
+项目 ID：11079b6b275043b483f488f7c0cbff13
+线上 Skill：AI Short Drama One-Stop Generation (3e9d0b5a944f79e41aedec4afec92e94)
+当前阶段：文字分镜确认（Run 已完成，未生成任何素材）
+方案文档节点：遗失物小店_前期方案_13镜审阅稿
+正式剧本本地文件：遗失物小店_正式剧本.txt
+conversation：c0e3dc52d15e46fab8332d45250c8dd8
+stream_chat：chat-57c46419fb014885b976811e2007bbfb
+
+下一步：确认分镜（或指出要改的镜号）→ 才进入参考图/视频生成阶段

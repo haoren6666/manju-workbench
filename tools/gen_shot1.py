@@ -1,6 +1,6 @@
 import sys, json, time
 sys.argv=['x']
-exec(open(r'C:/漫剧工作台/.tmp/tela_client.py').read().split("if __name__")[0])
+exec(open(r'C:/漫剧工作台/tools/tela_client.py').read().split("if __name__")[0])
 rpc('initialize', {'protocolVersion':'2025-03-26','capabilities':{},'clientInfo':{'name':'wb','version':'1.0'}}, 1)
 rpc('notifications/initialized', {}, 2)
 
