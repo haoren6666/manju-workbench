@@ -1,0 +1,122 @@
+# 漫剧工作台 · 路径说明
+
+> 更新：2026-12-14 ｜ 实测环境：本机 Windows  
+> 一句话：**Tela 把素材吐在 `outputs/`，画布只认自己项目里的 `imports/`，中间必须复制一次。**
+
+---
+
+## 1. Tela 输出路径
+
+**根目录**
+
+```
+C:\tela\Tela-H3-Studio-main\outputs\
+```
+
+| 子目录         | 内容                | 产物样例                           |
+| ----------- | ----------------- | ------------------------------ |
+| `images\`   | 文生图 / 图生图（首帧、设定图） | `shot1_star_lake_frame.png`    |
+| `videos\`   | 文生视频 / 图生视频（含首尾帧） | `v01_star_lake_grasslight.mp4` |
+| `swaps\`    | 换人 / 换脸产物         | —                              |
+| `upscales\` | 超分放大产物            | —                              |
+| `uploads\`  | 上传过的参考素材          | —                              |
+| `cache\`    | 引擎缓存，**不用管**      | —                              |
+
+**要点**
+
+- 每个产物旁边都有一个同名 `.meta.json`（记录 prompt、seed、模型、采样参数、耗时）。
+- 分辨率：图片默认 2560×1440（4mp 档），视频默认 1312×736（0.98 档）。
+- 文件名由提交时的 `out_name` 决定，不填则自动生成。
+- 判断新产物看文件时间，或调 `get_task_status` 拿 `output_rel`。
+
+---
+
+## 2. 画布（AI Canvas）输入路径
+
+**项目根目录**
+
+```
+D:\画布输入\
+```
+
+**项目文件夹命名格式：`名称-短ID`**
+
+```
+D:\画布输入\
+├── 11-f065dc0d\
+├── 12.13-86d9e588\
+├── 四楼-68769607\
+├── 夜原星湖-83b1cb87\      ← 当前漫剧项目
+├── 画皮-a4b89bbe\
+└── 这个游戏不对劲，我挖矿成神！-6afe6996\
+```
+
+**单个项目内部结构**
+
+| 位置              | 用途                             |
+| --------------- | ------------------------------ |
+| `<项目>\imports\` | **素材入库目录**——图片 / 视频 / 音频都复制到这里 |
+
+**当前项目**
+
+```
+D:\画布输入\夜原星湖-83b1cb87\imports\
+```
+
+
+
+---
+
+## 3. 关键规则（实测踩过的坑）
+
+**❌ 错的做法**：把 Tela 的 `outputs\` 外部路径直接传给画布导入接口  
+→ 会被拒绝（该目录未授权给画布）。
+
+**✅ 正确流程**：
+
+```
+Tela 输出                复制              画布项目内             建节点
+C:\tela\...\outputs\  ──────────→  D:\画布输入\<项目>\imports\  ──────────→  画布 source 节点
+   images / videos                    （可用项目内路径）        file_import_media_to_canvas
+```
+
+1. 把产物从 Tela 输出目录**复制**到目标项目的 `imports\`（可顺手改名）。
+2. 用**项目内路径**（如 `D:\画布输入\夜原星湖-83b1cb87\imports\xxx.mp4`）调用  
+   `file_import_media_to_canvas`。
+3. 成功后返回 `nodeId`，节点类型为 `source-image` / `source-video`。
+
+> 传 `expectedContext` 信封容易触发 `CONTEXT_REFRESH_REQUIRED`，直接调用更稳。
+
+---
+
+## 4. 实际例子（夜原星湖）
+
+```
+生成   C:\tela\Tela-H3-Studio-main\outputs\videos\v01_star_lake_grasslight.mp4
+  ↓ 复制并改名
+入库   D:\画布输入\夜原星湖-83b1cb87\imports\夜原星湖_成片_40s_最终版.mp4
+  ↓ file_import_media_to_canvas（项目内路径）
+画布   node-import-8so0qnoof（source-video，status=success）
+```
+
+---
+
+## 5. 附：其他工具输出路径
+
+| 工具              | 输出路径                                                            | 说明                                                   |
+| --------------- | --------------------------------------------------------------- | ---------------------------------------------------- |
+| YuE2 Studio（配乐） | `D:\AImusic\YuE2-Studio-3.6.0-portable-windows-x64\data\media\` | `.flac` + `-cover.jpg`，曲库信息走 `GET /v1/library/songs` |
+| 本工作台成片          | `C:\漫剧工作台\*.mp4`                                                | 各版本成片（原版/调色/转场/最终/Tela转场）                            |
+
+---
+
+## 6. 常用工具速查
+
+| 用途              | 地址 / 命令                                                   | 说明                                                     |
+| --------------- | --------------------------------------------------------- | ------------------------------------------------------ |
+| Tela MCP 服务     | `http://127.0.0.1:17890/mcp`                              | Bearer token 在 `~/.workbuddy/mcp.json` 的 `tela-studio` |
+| Tela 生成         | MCP 调 `submit_image` / `submit_video` / `get_task_status` | 产物落 `C:\tela\...\outputs\`                             |
+| YuE2 Studio（配乐） | `http://127.0.0.1:8791/v1/...`                            | 生成 `POST /v1/music/jobs`，曲库 `GET /v1/library/songs`    |
+| 画布项目列表          | `D:\画布输入\` 下按目录名                                          | 格式 `名称-短ID`                                            |
+
+> Tela 与 YuE2 是两个不同的服务，端口别混：**Tela = 17890（MCP），YuE2 = 8791（HTTP API）**。
