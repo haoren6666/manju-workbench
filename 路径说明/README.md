@@ -1,6 +1,6 @@
 # 漫剧工作台 · 路径说明
 
-> 更新：2026-12-15 ｜ 实测环境：本机 Windows  
+> 更新：2026-12-16 ｜ 实测环境：本机 Windows  
 > 一句话：**Tela 把素材吐在 `outputs/`，画布只认自己项目里的 `imports/`，中间必须复制一次。**
 
 ---
@@ -119,6 +119,7 @@ C:\tela\...\outputs\  ──────────→  D:\画布输入\<项目
 
 | 用途              | 地址 / 命令                                                   | 说明                                                     |
 | --------------- | --------------------------------------------------------- | ------------------------------------------------------ |
+| Tela Studio（Web/API） | `http://127.0.0.1:17860` | 更新：`/api/update/status`、`POST /api/update/prepare {"mirror":"https://gh-proxy.com/"}`、`POST /api/update/restart`；升级后需查 `/api/mcp/status`，若 `enabled=false` 用 `POST /api/mcp/config {"enabled":true}` 重开 MCP（17890）；进度 `/api/task` |
 | Tela MCP 服务     | `http://127.0.0.1:17890/mcp`                              | Bearer token 在 `~/.workbuddy/mcp.json` 的 `tela-studio` |
 | Tela 生成         | MCP 调 `submit_image` / `submit_video` / `get_task_status` | 产物落 `C:\tela\...\outputs\`                             |
 | YuE2 Studio（配乐） | `http://127.0.0.1:8791/v1/...`                            | 生成 `POST /v1/music/jobs`，曲库 `GET /v1/library/songs`    |
