@@ -128,3 +128,10 @@ C:\tela\...\outputs\  ──────────→  D:\画布输入\<项目
 
 
 > Tela 与 YuE2 是两个不同的服务，端口别混：**Tela = 17890（MCP），YuE2 = 8791（HTTP API）**。
+
+## 8. Tela「外部音轨驱动」防坑（2026-12-16）
+
+- 要让 Tela 用指定音轨（声墨配音）生成：**多参参考只放参考图**（不要把 wav 放进参考音频），音频只放 `audio_mode=custom_file` + `audio_file=<wav>`（界面：音频轨模式「上传外部音轨驱动」）；提示词用 I2VA 三段、**不要写 `<Audio 1>`、不要用 `<d>` 重念台词**。
+- 该模式 MCP `submit_video` 不支持，需走 Studio 本地 API：`POST http://127.0.0.1:17860/api/generate/video`。
+- 反向教训：`ref_items` 放 wav + `<Audio 1>` 只是音色参考、会触发模型自生音频（corr 0.02–0.31）；`dub` 子模式=AI 重配音，不是贴外部音轨。
+- 先用 5s / mp 0.5 短测（约 2 分钟）验证「输出音轨 vs 输入 wav 相关系数 ≈1.0」再跑长镜。详见 `成片制作全流程.md` §14。
